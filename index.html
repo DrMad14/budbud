@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বুদবুদ (BudBud) — Full Short Film | MadLab Studios</title>
+  <meta property="og:title" content="বুদবুদ (BudBud) — Full Horror Mystery Short Film | MadLab Studios" />
+  <meta property="og:description" content="Watch the full 17-minute psychological horror-mystery short film 'বুদবুদ (BudBud)' by MadLab Studios on YouTube." />
+  <meta property="og:image" content="https://i.ytimg.com/vi/8B35BMFTeDo/maxresdefault.jpg" />
+  <meta property="og:type" content="video.other" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, #092414 0%, #020403 75%);
+      color: #f4fff7;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: 20px;
+      background: rgba(4, 18, 9, 0.9);
+      border: 1.5px solid rgba(57, 255, 122, 0.45);
+      box-shadow: 0 0 40px rgba(34, 255, 102, 0.18);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: #39ff7a;
+    }
+    p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d1fae5;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px 20px;
+      border-radius: 12px;
+      background: #39ff7a;
+      color: #021208;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(57, 255, 122, 0.35);
+    }
+    .sub {
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(209, 250, 229, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>বুদবুদ (BudBud)</h1>
+    <p>Opening the full short film by <strong>MadLab Studios</strong> in the YouTube app...</p>
+    <a id="openBtn" class="btn" href="https://youtu.be/8B35BMFTeDo">Watch in YouTube App</a>
+    <div class="sub">If it doesn't open automatically, tap the button above.</div>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("v") || "8B35BMFTeDo").trim();
+      var vid = /^[a-zA-Z0-9_-]{6,20}$/.test(raw) ? raw : "8B35BMFTeDo";
+      var webUrl = "https://www.youtube.com/watch?v=" + vid;
+      var shortUrl = "https://youtu.be/" + vid;
+      var ua = navigator.userAgent || "";
+      var btn = document.getElementById("openBtn");
+
+      if (/Android/i.test(ua)) {
+        var intentUrl =
+          "intent://www.youtube.com/watch?v=" +
+          vid +
+          "#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=" +
+          encodeURIComponent(webUrl) +
+          ";end";
+        btn.href = intentUrl;
+        window.location.href = intentUrl;
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        var iosUrl = "vnd.youtube://" + vid;
+        btn.href = iosUrl;
+        window.location.href = iosUrl;
+        setTimeout(function () {
+          window.location.href = shortUrl;
+        }, 900);
+      } else {
+        btn.href = webUrl;
+        window.location.replace(webUrl);
+      }
+    })();
+  </script>
+</body>
+</html>
